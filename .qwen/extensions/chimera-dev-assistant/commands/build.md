@@ -2,4 +2,4 @@
 
 Build the Project Chimera debug APK.
 
-Execute: `./gradlew assembleMockDebug --no-daemon`
+Execute: `cd "$(git rev-parse --show-toplevel)" && ./gradlew assembleMockDebug --no-daemon`

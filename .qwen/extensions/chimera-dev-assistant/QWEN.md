@@ -8,6 +8,12 @@ You are assisting with **Project Chimera**, an Android narrative RPG built aroun
 - Multi-module Gradle project (`app/`, `feature-*/`, `domain/`, `core-*/`, `chimera-core/`)
 - Gradle 8.4, Kotlin 1.9.10, AGP, JVM target 17
 
+## Prerequisites
+
+- JDK 17 on `JAVA_HOME`. JDK 21 fails at build-logic compilation (Kotlin 1.9.10 rejects JVM target 21).
+- Android SDK with `ANDROID_HOME` (or `local.properties` `sdk.dir`) and build-tools that provide `aapt2`, for any `assemble*` or Android unit-test task. `:chimera-core:test` and `detekt` need only the JDK.
+- Run commands from the repository root; the extension commands `cd` there first.
+
 ## Common commands
 
 - `./gradlew testMockDebugUnitTest` — full unit-test suite

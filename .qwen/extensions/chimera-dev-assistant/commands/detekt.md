@@ -2,4 +2,4 @@
 
 Run Detekt static analysis for Project Chimera.
 
-Execute: `./gradlew detekt --no-daemon`
+Execute: `cd "$(git rev-parse --show-toplevel)" && ./gradlew detekt --no-daemon`

@@ -163,7 +163,7 @@ Investigation revealed **three compounding bugs**, not a single config issue:
 
 3. **Stale baseline signatures.** Detekt baseline IDs embed the full function signature. The recent sprite-UI/UX commits (d2af99c) added parameters — e.g. `MapNodeMarker` gained `spriteResolver`, `MapScreen` and `DialogueSceneScreen` likewise — invalidating every baseline entry whose signature changed. Confirmed via diff: OLD baseline had `MapNodeMarker(node, isSelected, onClick, modifier)`; current code has `MapNodeMarker(node, isSelected, spriteResolver, onClick, modifier)`. Even with correct path + wiring, these entries wouldn't match.
 
-**Fix applied** (in `build.gradle.kts`):
+**Fix tried locally, not committed** (the root `build.gradle.kts` on this branch still lacks the task-level wiring below, so CI behaves as before):
 ```kotlin
 extensions.configure<DetektExtension> {
     // ... kept for the detektBaseline generator task ...
@@ -178,7 +178,7 @@ tasks.withType<Detekt>().configureEach {
     // ... reports ...
 }
 ```
-Then ran `./gradlew detektBaseline` (with `JAVA_HOME=/home/dev/.local/jdk-17`) to regenerate all 16 per-module baselines against current signatures. **Result:** `./gradlew detekt` now passes — BUILD SUCCESSFUL, 0 findings across all 16 modules (was 14 findings across 6 failing modules). `:chimera-core:test` also still passes (BUILD SUCCESSFUL).
+Then ran `./gradlew detektBaseline` (with `JAVA_HOME=/home/dev/.local/jdk-17`) to regenerate all 16 per-module baselines against current signatures. **Local result with that change:** `./gradlew detekt` passed — BUILD SUCCESSFUL, 0 findings across all 16 modules (was 14 findings across 6 failing modules). `:chimera-core:test` also still passes (BUILD SUCCESSFUL).
 
 **Caveat:** This suppresses the 14 real issues into baselines (matching the team's `maxIssues: 0` + baseline workflow). The issues themselves remain — see P1–P3 in §8. **Baselines must be regenerated after any function-signature change** or detekt will fail again on drifted signatures; consider running `detektBaseline` in CI.
 
