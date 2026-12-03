@@ -64,7 +64,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: "/ci-diagnose PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }} LOG_FILE: ${{ runner.temp }}/ci-log/failed.log"
           claude_args: |
-            --permission-mode auto
+            --permission-mode dontAsk
             --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
             --max-turns 15
             --add-dir ${{ runner.temp }}/ci-log

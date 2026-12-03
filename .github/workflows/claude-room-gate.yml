@@ -112,7 +112,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: "/room-gate PR_NUMBER: ${{ github.event.pull_request.number }} BASE_SHA: ${{ github.event.pull_request.base.sha }}"
           claude_args: |
-            --permission-mode auto
+            --permission-mode dontAsk
             --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
             --max-turns 15
             --allowedTools "Read,Glob,Grep,Bash(git diff:*),Bash(git show:*)"
