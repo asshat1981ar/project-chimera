@@ -122,34 +122,36 @@ private fun RuneGlyph(rune: MemoryRune, modifier: Modifier = Modifier) {
         val c = rune.color
         val w = size.width
         val h = size.height
+        // Density-aware so the glyph line weight matches across screens.
+        val stroke = 1.5.dp.toPx()
         when (rune) {
             // Eye-slit: the NPC remembers
             MemoryRune.REMEMBERED -> {
-                drawLine(c, Offset(w * 0.2f, h * 0.5f), Offset(w * 0.8f, h * 0.5f), strokeWidth = 2f)
+                drawLine(c, Offset(w * 0.2f, h * 0.5f), Offset(w * 0.8f, h * 0.5f), strokeWidth = stroke)
                 drawCircle(c, radius = w * 0.14f, center = Offset(w * 0.5f, h * 0.5f))
             }
             // Broken slash: the bond was harmed
             MemoryRune.WOUNDED -> {
-                drawLine(c, Offset(w * 0.25f, h * 0.15f), Offset(w * 0.55f, h * 0.55f), strokeWidth = 2f)
-                drawLine(c, Offset(w * 0.45f, h * 0.5f), Offset(w * 0.75f, h * 0.9f), strokeWidth = 2f)
+                drawLine(c, Offset(w * 0.25f, h * 0.15f), Offset(w * 0.55f, h * 0.55f), strokeWidth = stroke)
+                drawLine(c, Offset(w * 0.45f, h * 0.5f), Offset(w * 0.75f, h * 0.9f), strokeWidth = stroke)
             }
             // Watchful triangle: wary
             MemoryRune.SUSPICIOUS -> {
-                drawLine(c, Offset(w * 0.5f, h * 0.15f), Offset(w * 0.85f, h * 0.85f), strokeWidth = 2f)
-                drawLine(c, Offset(w * 0.85f, h * 0.85f), Offset(w * 0.15f, h * 0.85f), strokeWidth = 2f)
-                drawLine(c, Offset(w * 0.15f, h * 0.85f), Offset(w * 0.5f, h * 0.15f), strokeWidth = 2f)
+                drawLine(c, Offset(w * 0.5f, h * 0.15f), Offset(w * 0.85f, h * 0.85f), strokeWidth = stroke)
+                drawLine(c, Offset(w * 0.85f, h * 0.85f), Offset(w * 0.15f, h * 0.85f), strokeWidth = stroke)
+                drawLine(c, Offset(w * 0.15f, h * 0.85f), Offset(w * 0.5f, h * 0.15f), strokeWidth = stroke)
             }
             // Open sprout: goodwill
             MemoryRune.GRATEFUL -> {
-                drawLine(c, Offset(w * 0.5f, h * 0.85f), Offset(w * 0.5f, h * 0.3f), strokeWidth = 2f)
-                drawLine(c, Offset(w * 0.5f, h * 0.55f), Offset(w * 0.2f, h * 0.3f), strokeWidth = 2f)
-                drawLine(c, Offset(w * 0.5f, h * 0.55f), Offset(w * 0.8f, h * 0.3f), strokeWidth = 2f)
+                drawLine(c, Offset(w * 0.5f, h * 0.85f), Offset(w * 0.5f, h * 0.3f), strokeWidth = stroke)
+                drawLine(c, Offset(w * 0.5f, h * 0.55f), Offset(w * 0.2f, h * 0.3f), strokeWidth = stroke)
+                drawLine(c, Offset(w * 0.5f, h * 0.55f), Offset(w * 0.8f, h * 0.3f), strokeWidth = stroke)
             }
             // Bound knot: vow
             MemoryRune.OATH_BOUND -> {
                 drawCircle(c, radius = w * 0.32f, center = Offset(w * 0.5f, h * 0.5f),
-                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2f))
-                drawLine(c, Offset(w * 0.5f, h * 0.18f), Offset(w * 0.5f, h * 0.82f), strokeWidth = 2f)
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke))
+                drawLine(c, Offset(w * 0.5f, h * 0.18f), Offset(w * 0.5f, h * 0.82f), strokeWidth = stroke)
             }
         }
     }

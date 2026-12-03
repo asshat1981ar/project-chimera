@@ -74,17 +74,22 @@ fun DialogueToneRing(
     val reducedMotion = LocalReducedMotion.current
     val shouldPulse = toneRingPulses(expression) && !reducedMotion
 
-    val infiniteTransition = rememberInfiniteTransition(label = "tone_ring")
-    val pulseAlpha by infiniteTransition.animateFloat(
-        initialValue = if (shouldPulse) 0.45f else 1f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(900, easing = EaseInOutSine),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "tone_ring_alpha"
-    )
-    val alpha = if (shouldPulse) pulseAlpha else 1f
+    // Only hostile, motion-allowed states run the infinite transition; others draw a still ring.
+    val alpha = if (shouldPulse) {
+        val infiniteTransition = rememberInfiniteTransition(label = "tone_ring")
+        val pulseAlpha by infiniteTransition.animateFloat(
+            initialValue = 0.45f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(900, easing = EaseInOutSine),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "tone_ring_alpha"
+        )
+        pulseAlpha
+    } else {
+        1f
+    }
 
     Box(
         modifier = modifier.semantics(mergeDescendants = true) {
