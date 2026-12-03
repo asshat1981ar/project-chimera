@@ -14,6 +14,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
@@ -230,12 +231,16 @@ internal fun DialogueHeaderPortrait(
         contentDescription = "${uiState.npcName} portrait, tone ${toneRingLabel(expression)}"
     ) {
         if (hasPortraitSprite) {
-            NpcPortraitSprite(
-                npcId = headerNpcId,
-                resolver = spriteResolver,
-                expression = expression,
-                size = 40.dp
-            )
+            // The ring already names the NPC and tone; keep the sprite's own description
+            // (which can carry the raw npcId) out of the merged label.
+            Box(modifier = Modifier.clearAndSetSemantics { }) {
+                NpcPortraitSprite(
+                    npcId = headerNpcId,
+                    resolver = spriteResolver,
+                    expression = expression,
+                    size = 40.dp
+                )
+            }
         } else {
             com.chimera.ui.components.NpcPortrait(
                 npcId = headerNpcId,

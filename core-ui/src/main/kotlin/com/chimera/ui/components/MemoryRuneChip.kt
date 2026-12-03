@@ -4,7 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -92,7 +92,7 @@ fun MemoryRuneChip(
         color = MaterialTheme.colorScheme.surfaceVariant,
         shape = RoundedCornerShape(4.dp),
         modifier = modifier
-            .height(20.dp)
+            .heightIn(min = 20.dp)
             .border(1.dp, rune.color.copy(alpha = 0.4f), RoundedCornerShape(4.dp))
             .testTag("memory_rune_${rune.name.lowercase()}")
             .semantics { contentDescription = "Memory: ${rune.label}" }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Chimera UI chrome: ui_seal_rare.
-     Rarity seal - shape glyph carries the read (never color-only, ROADMAP D). -->
+     Rarity seal - shape glyph carries the read (never color-only, ROADMAP D).
+     Glyphs by rarity: common = round dot, rare = diamond, legendary = five-point star. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="32dp"
     android:height="32dp"
