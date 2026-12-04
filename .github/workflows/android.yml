@@ -20,23 +20,23 @@ jobs:
     name: Lint & Test
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ env.JAVA_VERSION }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
 
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4
       with:
         # Google no longer serves the legacy `tools` package that this
         # action installs by default; request platform-tools only.
         packages: platform-tools
 
     - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
+      uses: gradle/actions/setup-gradle@v6
       with:
         cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
@@ -57,7 +57,7 @@ jobs:
       run: ./gradlew testMockDebugUnitTest
 
     - name: Upload test reports
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: test-reports
@@ -71,23 +71,23 @@ jobs:
     name: Build Debug APK
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ env.JAVA_VERSION }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
 
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4
       with:
         # Google no longer serves the legacy `tools` package that this
         # action installs by default; request platform-tools only.
         packages: platform-tools
 
     - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
+      uses: gradle/actions/setup-gradle@v6
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
@@ -96,7 +96,7 @@ jobs:
       run: ./gradlew assembleMockDebug
 
     - name: Upload Debug APK
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: chimera-debug-apk
         path: app/build/outputs/apk/mockDebug/*.apk
@@ -109,23 +109,23 @@ jobs:
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ env.JAVA_VERSION }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
 
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4
       with:
         # Google no longer serves the legacy `tools` package that this
         # action installs by default; request platform-tools only.
         packages: platform-tools
 
     - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
+      uses: gradle/actions/setup-gradle@v6
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
@@ -137,14 +137,14 @@ jobs:
       run: ./gradlew bundleProdRelease
 
     - name: Upload Release APK
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: chimera-release-apk
         path: app/build/outputs/apk/prodRelease/*.apk
         retention-days: 90
 
     - name: Upload Release AAB
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: chimera-release-aab
         path: app/build/outputs/bundle/prodRelease/*.aab
@@ -157,23 +157,23 @@ jobs:
     if: github.ref == 'refs/heads/main'
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ env.JAVA_VERSION }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
 
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4
       with:
         # Google no longer serves the legacy `tools` package that this
         # action installs by default; request platform-tools only.
         packages: platform-tools
 
     - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
+      uses: gradle/actions/setup-gradle@v6
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
@@ -182,7 +182,7 @@ jobs:
       run: ./gradlew assembleMockDemo
 
     - name: Upload Demo APK
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: chimera-demo-apk
         path: app/build/outputs/apk/mockDemo/*.apk
@@ -195,23 +195,23 @@ jobs:
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/feature/') || github.ref == 'refs/heads/develop'
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ env.JAVA_VERSION }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
 
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4
       with:
         # Google no longer serves the legacy `tools` package that this
         # action installs by default; request platform-tools only.
         packages: platform-tools
 
     - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
+      uses: gradle/actions/setup-gradle@v6
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
@@ -220,7 +220,7 @@ jobs:
       run: ./gradlew assembleProdBeta --no-daemon
 
     - name: Upload Beta APK
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: chimera-beta-apk
         path: app/build/outputs/apk/prod/beta/*.apk
@@ -235,22 +235,22 @@ jobs:
       contents: write
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Download Release APK
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: chimera-release-apk
         path: release-artifacts/
 
     - name: Download Release AAB
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: chimera-release-aab
         path: release-artifacts/
 
     - name: Create Release
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v3
       with:
         files: release-artifacts/*
         generate_release_notes: true
