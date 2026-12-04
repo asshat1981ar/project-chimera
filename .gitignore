@@ -38,6 +38,9 @@ tasks/
 .superpowers/
 .worktrees/
 .claude/*
+!.claude/settings.json
+!.claude/commands/
+!.claude/agents/
 !.claude/rules/
 .serena/
 sqlite_mcp_server.db
