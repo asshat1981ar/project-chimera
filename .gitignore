@@ -37,7 +37,11 @@ tasks/
 .env*.local
 .superpowers/
 .worktrees/
-.claude/
+.claude/*
+!.claude/rules/
 .serena/
 sqlite_mcp_server.db
 .toolchains/
+
+# Stray directory listings (R9)
+20[0-9][0-9]-*-ls.txt
