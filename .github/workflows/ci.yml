@@ -33,7 +33,8 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          # Google no longer serves the legacy `tools` package this action installs by default.
+          # Google no longer serves the legacy `tools` package that this
+          # action installs by default; request platform-tools only.
           packages: platform-tools
 
       - name: Setup Gradle
