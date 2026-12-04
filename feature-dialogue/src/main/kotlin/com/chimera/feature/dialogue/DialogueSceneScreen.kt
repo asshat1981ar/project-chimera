@@ -14,6 +14,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
@@ -75,6 +76,10 @@ import com.chimera.ui.theme.EmberGold
 import com.chimera.ui.theme.FadedBone
 import com.chimera.ui.theme.HollowCrimson
 import com.chimera.ui.theme.VoidGreen
+import com.chimera.ui.components.toneRingLabel
+import com.chimera.ui.components.memoryRunesForDisposition
+import com.chimera.ui.components.MemoryRuneChip
+import com.chimera.ui.components.DialogueToneRing
 
 /**
  * v2 (2026-07-14, Workstream H Phase 0.5 / WU-02): sprite-wired dialogue screen.
@@ -157,6 +162,19 @@ internal fun DialogueHeader(
                     style = MaterialTheme.typography.bodySmall,
                     color = FadedBone
                 )
+                // ROADMAP C: memory runes — what the NPC carries about the
+                // player, projected from disposition; no raw scores shown.
+                val memoryRunes = remember(uiState.npcDisposition) {
+                    memoryRunesForDisposition(uiState.npcDisposition)
+                }
+                if (memoryRunes.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        memoryRunes.forEach { rune ->
+                            MemoryRuneChip(rune = rune)
+                        }
+                    }
+                }
             }
             if (uiState.isFallbackMode) {
                 Text(
@@ -207,23 +225,33 @@ internal fun DialogueHeaderPortrait(
         spriteResolver.resolveNpcPortrait(headerNpcId, expression) != null
     }
 
-    if (hasPortraitSprite) {
-        NpcPortraitSprite(
-            npcId = headerNpcId,
-            resolver = spriteResolver,
-            expression = expression,
-            size = 40.dp
-        )
-    } else {
-        com.chimera.ui.components.NpcPortrait(
-            npcId = headerNpcId,
-            npcName = uiState.npcName,
-            disposition = uiState.npcDisposition,
-            archetype = uiState.npcArchetype,
-            portraitResName = uiState.npcPortraitResName,
-            size = 40.dp,
-            contentDescription = "${uiState.npcName} portrait"
-        )
+    // ROADMAP C: one tone ring keyed to the live expression wraps either portrait.
+    DialogueToneRing(
+        expression = expression,
+        contentDescription = "${uiState.npcName} portrait, tone ${toneRingLabel(expression)}"
+    ) {
+        if (hasPortraitSprite) {
+            // The ring already names the NPC and tone; keep the sprite's own description
+            // (which can carry the raw npcId) out of the merged label.
+            Box(modifier = Modifier.clearAndSetSemantics { }) {
+                NpcPortraitSprite(
+                    npcId = headerNpcId,
+                    resolver = spriteResolver,
+                    expression = expression,
+                    size = 40.dp
+                )
+            }
+        } else {
+            com.chimera.ui.components.NpcPortrait(
+                npcId = headerNpcId,
+                npcName = uiState.npcName,
+                disposition = uiState.npcDisposition,
+                archetype = uiState.npcArchetype,
+                portraitResName = uiState.npcPortraitResName,
+                size = 40.dp,
+                contentDescription = null
+            )
+        }
     }
 }
 

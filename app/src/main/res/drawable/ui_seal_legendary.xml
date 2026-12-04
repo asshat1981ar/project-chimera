@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chimera UI chrome: ui_seal_legendary.
+     Rarity seal - shape glyph carries the read (never color-only, ROADMAP D).
+     Glyphs by rarity: common = round dot, rare = diamond, legendary = five-point star. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path android:fillColor="#B8941F"
+        android:pathData="M2,16 A14,14 0 1 0 30,16 A14,14 0 1 0 2,16 Z" />
+    <path android:fillColor="#FFD700" android:fillAlpha="0.85"
+        android:pathData="M5.5,16 A10.5,10.5 0 1 0 26.5,16 A10.5,10.5 0 1 0 5.5,16 Z" />
+    <path android:fillColor="#B8941F"
+        android:pathData="M8.5,16 A7.5,7.5 0 1 0 23.5,16 A7.5,7.5 0 1 0 8.5,16 Z" />
+    <path android:fillColor="#6B5310"
+        android:pathData="M16.00,10.20 L17.41,14.06 L21.52,14.21 L18.28,16.74 L19.41,20.69 L16.00,18.40 L12.59,20.69 L13.72,16.74 L10.48,14.21 L14.59,14.06 Z" />
+    <path android:fillColor="#FFD700" android:fillAlpha="0.5"
+        android:pathData="M5,12 A14,14 0 0 1 16,2 L16,3.4 A12.6,12.6 0 0 0 6.4,12.6 Z" />
+</vector>
